@@ -1,0 +1,62 @@
+# Default configuration for robosuite environment setup and simulation
+#
+# This file defines the default parameters for creating and running
+# a robosuite manipulation environment simulation.
+
+# Environment settings
+environment:
+  # Registered environment name (e.g., Lift, Stack, Door, PickPlace,
+  # NutAssembly, Wipe, ToolHang, TwoArmLift, TwoArmPegInHole, etc.)
+  name: "Lift"
+
+  # Robot model to use (e.g., Panda, Sawyer, UR5e, IIWA, Jaco, Kinova3)
+  robots: "Panda"
+
+  # Controller type: BASIC, WHOLE_BODY_IK, WHOLE_BODY_MINK_IK, or path to JSON config
+  # Set to null to use the robot's default controller
+  controller: null
+
+  # For bimanual (TwoArm*) environments: "opposed", "parallel", or "single-robot"
+  env_configuration: null
+
+# Rendering settings
+rendering:
+  # Enable on-screen OpenGL rendering (requires display)
+  has_renderer: true
+
+  # Enable off-screen rendering for camera observations
+  has_offscreen_renderer: false
+
+  # Include camera image arrays in observations
+  use_camera_obs: false
+
+  # Camera ID for the viewer (0 = default view)
+  camera_id: 0
+
+# Simulation settings
+simulation:
+  # Control frequency in Hz (actions per second)
+  control_freq: 20
+
+  # Maximum episode length in timesteps (0 = unlimited via ignore_done)
+  horizon: 1000
+
+  # If true, environment does not terminate on task completion
+  ignore_done: true
+
+  # Enable dense reward shaping (useful for RL)
+  reward_shaping: false
+
+# Simulation loop settings
+loop:
+  # Number of simulation steps to run
+  num_steps: 10000
+
+  # Maximum rendering frame rate (Hz). Set to 0 to disable frame limiting.
+  max_frame_rate: 25
+
+  # Action mode: "random" for random actions, "zero" for zero actions
+  action_mode: "random"
+
+  # Number of episodes to run (0 = run continuously within num_steps)
+  num_episodes: 0
